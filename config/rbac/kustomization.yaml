@@ -22,6 +22,9 @@ resources:
 # default, aiding admins in cluster management. Those roles are
 # not used by the cluster-api-provider-minikube itself. You can comment the following lines
 # if you do not want those helpers be installed with your Project.
+- minikubemachine_admin_role.yaml
+- minikubemachine_editor_role.yaml
+- minikubemachine_viewer_role.yaml
 - minikubecluster_admin_role.yaml
 - minikubecluster_editor_role.yaml
 - minikubecluster_viewer_role.yaml

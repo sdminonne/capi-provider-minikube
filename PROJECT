@@ -18,4 +18,13 @@ resources:
   kind: MinikubeCluster
   path: sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1
   version: v1alpha1
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: cluster.x-k8s.io
+  group: infrastructure
+  kind: MinikubeMachine
+  path: sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1
+  version: v1alpha1
 version: "3"
