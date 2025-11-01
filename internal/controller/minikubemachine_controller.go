@@ -19,12 +19,13 @@ package controller
 import (
 	"context"
 
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 
-	infrastructurev1alpha1 "sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1"
+	infrastructurev1alpha1 "sigs.k8s.io/capi-provider-minikube/api/v1alpha1"
 )
 
 // MinikubeMachineReconciler reconciles a MinikubeMachine object
@@ -49,15 +50,26 @@ type MinikubeMachineReconciler struct {
 func (r *MinikubeMachineReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
 	_ = logf.FromContext(ctx)
 
-	// TODO(user): your logic here
+	// Get the MinikubeMachine object for this request
+	minikubeMachine := &infrastructurev1alpha1.MinikubeMachine{}
+	if err := r.Get(ctx, req.NamespacedName, minikubeMachine); err != nil {
+		// If the resource is not found, it may have been deleted after the reconcile request
+		// Return and don't requeue
+		return ctrl.Result{}, client.IgnoreNotFound(err)
+	}
 
-	return ctrl.Result{}, nil
-}
+	// Place reconciliation logic for the MinikubeMachine here
+	// For example, you may want to initialize status or update fields depending on the spec
+	// and then update the status.
 
-// SetupWithManager sets up the controller with the Manager.
-func (r *MinikubeMachineReconciler) SetupWithManager(mgr ctrl.Manager) error {
-	return ctrl.NewControllerManagedBy(mgr).
-		For(&infrastructurev1alpha1.MinikubeMachine{}).
-		Named("minikubemachine").
-		Complete(r)
+	// Update the status of the MinikubeMachine
+	minikubeMachine.Status.Conditions = []metav1.Condition{
+		{
+			Type:    "Available",
+			Status:  metav1.ConditionTrue,
+			Reason:  "ReconcileSuccess",
+			Message: "MinikubeMachine reconciled successfully",
+		},
+	}
+	return ctrl.Result{}, r.Status().Update(ctx, minikubeMachine)
 }

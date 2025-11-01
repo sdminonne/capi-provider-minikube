@@ -20,17 +20,19 @@ import (
 	"context"
 
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/client-go/tools/record"
+	infrastructurev1alpha1 "sigs.k8s.io/capi-provider-minikube/api/v1alpha1"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
-
-	infrastructurev1alpha1 "sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1"
 )
 
 // MinikubeClusterReconciler reconciles a MinikubeCluster object
 type MinikubeClusterReconciler struct {
 	client.Client
 	Scheme *runtime.Scheme
+
+	Recorder record.EventRecorder
 }
 
 // +kubebuilder:rbac:groups=infrastructure.cluster.x-k8s.io,resources=minikubeclusters,verbs=get;list;watch;create;update;patch;delete
@@ -47,10 +49,10 @@ type MinikubeClusterReconciler struct {
 // For more details, check Reconcile and its Result here:
 // - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.21.0/pkg/reconcile
 func (r *MinikubeClusterReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-	_ = logf.FromContext(ctx)
+	log := logf.FromContext(ctx)
 
-	// TODO(user): your logic here
-
+	// Fetch clusters
+	log.Info("Reconciling minikubecluster", req.NamespacedName)
 	return ctrl.Result{}, nil
 }
 

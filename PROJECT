@@ -6,8 +6,8 @@ cliVersion: 4.8.0
 domain: cluster.x-k8s.io
 layout:
 - go.kubebuilder.io/v4
-projectName: cluster-api-provider-minikube
-repo: sigs.k8s.io/cluster-api-provider-minikube
+projectName: capi-provider-minikube
+repo: sigs.k8s.io/capi-provider-minikube
 resources:
 - api:
     crdVersion: v1
@@ -16,7 +16,7 @@ resources:
   domain: cluster.x-k8s.io
   group: infrastructure
   kind: MinikubeCluster
-  path: sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1
+  path: sigs.k8s.io/capi-provider-minikube/api/v1alpha1
   version: v1alpha1
 - api:
     crdVersion: v1
@@ -25,6 +25,6 @@ resources:
   domain: cluster.x-k8s.io
   group: infrastructure
   kind: MinikubeMachine
-  path: sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1
+  path: sigs.k8s.io/capi-provider-minikube/api/v1alpha1
   version: v1alpha1
 version: "3"

@@ -30,20 +30,20 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	"sigs.k8s.io/cluster-api-provider-minikube/test/utils"
+	"sigs.k8s.io/capi-provider-minikube/test/utils"
 )
 
 // namespace where the project is deployed in
-const namespace = "cluster-api-provider-minikube-system"
+const namespace = "capi-provider-minikube-system"
 
 // serviceAccountName created for the project
-const serviceAccountName = "cluster-api-provider-minikube-controller-manager"
+const serviceAccountName = "capi-provider-minikube-controller-manager"
 
 // metricsServiceName is the name of the metrics service of the project
-const metricsServiceName = "cluster-api-provider-minikube-controller-manager-metrics-service"
+const metricsServiceName = "capi-provider-minikube-controller-manager-metrics-service"
 
 // metricsRoleBindingName is the name of the RBAC that will be created to allow get the metrics data
-const metricsRoleBindingName = "cluster-api-provider-minikube-metrics-binding"
+const metricsRoleBindingName = "capi-provider-minikube-metrics-binding"
 
 var _ = Describe("Manager", Ordered, func() {
 	var controllerPodName string
@@ -176,7 +176,7 @@ var _ = Describe("Manager", Ordered, func() {
 		It("should ensure the metrics endpoint is serving metrics", func() {
 			By("creating a ClusterRoleBinding for the service account to allow access to metrics")
 			cmd := exec.Command("kubectl", "create", "clusterrolebinding", metricsRoleBindingName,
-				"--clusterrole=cluster-api-provider-minikube-metrics-reader",
+				"--clusterrole=capi-provider-minikube-metrics-reader",
 				fmt.Sprintf("--serviceaccount=%s:%s", namespace, serviceAccountName),
 			)
 			_, err := utils.Run(cmd)

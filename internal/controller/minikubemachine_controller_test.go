@@ -27,7 +27,7 @@ import (
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	infrastructurev1alpha1 "sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1"
+	infrastructurev1alpha1 "sigs.k8s.io/capi-provider-minikube/api/v1alpha1"
 )
 
 var _ = Describe("MinikubeMachine Controller", func() {

@@ -32,7 +32,7 @@ import (
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 
-	infrastructurev1alpha1 "sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1"
+	infrastructurev1alpha1 "sigs.k8s.io/capi-provider-minikube/api/v1alpha1"
 	// +kubebuilder:scaffold:imports
 )
 

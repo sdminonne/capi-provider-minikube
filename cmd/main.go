@@ -35,8 +35,8 @@ import (
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 	"sigs.k8s.io/controller-runtime/pkg/webhook"
 
-	infrastructurev1alpha1 "sigs.k8s.io/cluster-api-provider-minikube/api/v1alpha1"
-	"sigs.k8s.io/cluster-api-provider-minikube/internal/controller"
+	infrastructurev1alpha1 "sigs.k8s.io/capi-provider-minikube/api/v1alpha1"
+	"sigs.k8s.io/capi-provider-minikube/internal/controller"
 	// +kubebuilder:scaffold:imports
 )
 
